@@ -23,7 +23,8 @@ def load_settings(env_file: Path | None = None) -> Settings:
     env_path = env_file or find_dotenv(usecwd=True) or None
 
     try:
-        settings = Settings(_env_file=env_path)  # type: ignore
+        # noinspection PyArgumentList
+        settings = Settings(_env_file=env_path)
     except ValidationError as e:
         print("\n❌ Configuration error\n")
 
